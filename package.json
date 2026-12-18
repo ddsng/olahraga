@@ -1,0 +1,20 @@
+{
+  "name": "live-sports-player",
+  "version": "1.0.0",
+  "description": "Live sports player dengan jadwal sportsonline.st + adblock",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "env -u ELECTRON_RUN_AS_NODE electron ."
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "electron": "^37.10.3"
+  },
+  "dependencies": {
+    "@ghostery/adblocker-electron": "^2.20.3",
+    "cross-fetch": "^4.1.0"
+  }
+}

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:" />
+  <title>Live Sports</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <header class="brand">
+      <div class="logo">● LIVE<span>SPORTS</span></div>
+      <button id="refresh" class="icon-btn" title="Refresh jadwal">⟳</button>
+    </header>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="schedule">Jadwal</button>
+      <button class="tab" data-tab="channels">Channel 24/7</button>
+    </div>
+
+    <input id="search" type="search" placeholder="Cari tim, liga, olahraga…" />
+    <div id="sports" class="chips"></div>
+    <label class="toggle"><input type="checkbox" id="hidePast" checked /> Sembunyikan yang sudah selesai</label>
+
+    <div id="list" class="list"></div>
+
+    <footer class="status">
+      <span id="updated">Memuat…</span>
+      <span id="blocked" title="Iklan, tracker, pop-up & redirect yang diblokir">🛡 0</span>
+    </footer>
+  </aside>
+
+  <main class="stage">
+    <div class="now">
+      <div>
+        <div id="nowSport" class="now-sport"></div>
+        <h1 id="nowTitle">Pilih pertandingan dari jadwal</h1>
+      </div>
+      <div class="controls">
+        <button id="reload" class="btn" disabled>Muat ulang</button>
+        <button id="external" class="btn" disabled title="Buka link ini di browser default (tanpa adblock app)">Buka di browser</button>
+        <button id="fullscreen" class="btn" disabled>Layar penuh</button>
+      </div>
+    </div>
+    <div id="streams" class="streams"></div>
+    <div id="playerWrap" class="player">
+      <div id="placeholder" class="placeholder">
+        <div class="big">▶</div>
+        <p>Jadwal diambil dari sportsonline.st dan diperbarui otomatis.<br />Pop-up, redirect, dan iklan diblokir.</p>
+      </div>
+    </div>
+  </main>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
