@@ -139,10 +139,19 @@ function render() {
   renderStreams();
 }
 
-function getWebview() {
-  let wv = document.querySelector('#playerWrap webview');
-  if (wv) return wv;
-  wv = document.createElement('webview');
+// The web build supplies its own player (a sandboxed iframe) via window.api.createPlayer.
+function getPlayer() {
+  let player = document.querySelector('#playerWrap .player-frame');
+  if (player) return player;
+  player = window.api.createPlayer ? window.api.createPlayer() : createWebview();
+  player.classList.add('player-frame');
+  $('placeholder').style.display = 'none';
+  $('playerWrap').append(player);
+  return player;
+}
+
+function createWebview() {
+  const wv = document.createElement('webview');
   wv.setAttribute('partition', 'persist:player');
   wv.setAttribute('httpreferrer', 'https://sportsonline.st/');
   wv.setAttribute('webpreferences', 'contextIsolation=yes, nodeIntegration=no');
@@ -155,8 +164,6 @@ function getWebview() {
       true;
     `).catch(() => {});
   });
-  $('placeholder').style.display = 'none';
-  $('playerWrap').append(wv);
   return wv;
 }
 
@@ -164,7 +171,7 @@ async function loadStream(url) {
   state.streamUrl = url;
   renderStreams();
   await window.api.adblockReady();
-  if (state.streamUrl === url) getWebview().src = url;
+  if (state.streamUrl === url) getPlayer().src = url;
   if (state.tab === 'channels') renderChannels();
 }
 
@@ -190,7 +197,11 @@ document.querySelectorAll('.tab').forEach((t) => t.addEventListener('click', () 
 $('search').addEventListener('input', (e) => { state.query = e.target.value; render(); });
 $('hidePast').addEventListener('change', (e) => { state.hidePast = e.target.checked; render(); });
 $('refresh').addEventListener('click', () => refresh(true));
-$('reload').addEventListener('click', () => document.querySelector('#playerWrap webview')?.reload());
+$('reload').addEventListener('click', () => {
+  const player = document.querySelector('#playerWrap .player-frame');
+  if (player?.reload) player.reload();
+  else if (player) player.src = state.streamUrl;
+});
 $('external').addEventListener('click', () => state.streamUrl && window.api.openExternal(state.streamUrl));
 $('fullscreen').addEventListener('click', () => $('playerWrap').requestFullscreen?.());
 document.addEventListener('keydown', (e) => { if (e.key === 'f' && e.target.tagName !== 'INPUT' && state.current) $('playerWrap').requestFullscreen?.(); });

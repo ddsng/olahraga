@@ -32,8 +32,6 @@ const cacheFile = () => path.join(app.getPath('userData'), 'schedule-cache.json'
 
 async function setupAdblock() {
   const ses = session.fromPartition(PLAYER_PARTITION);
-  // Present as the plain Chrome build Electron is based on (drop the "Electron/x" and app tokens).
-  ses.setUserAgent(ses.getUserAgent().replace(/\s(Electron|live-sports-player)\/\S+/g, ''));
   const customLines = CUSTOM_FILTERS.split('\n').map((l) => l.trim()).filter(Boolean);
   let blocker;
   try {

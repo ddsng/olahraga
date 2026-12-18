@@ -24,3 +24,13 @@ npm start
 - `src/schedule.js`: fetch + parser jadwal
 - `src/main.js`: proses utama, adblock, auto-refresh
 - `src/renderer.js`, `src/index.html`, `src/styles.css`: antarmuka
+
+## Versi web (GitHub Pages)
+Workflow `.github/workflows/pages.yml` menjalankan `scripts/build-site.js` saat push ke `main`,
+dua kali per jam (cron), atau manual. Skrip itu mengambil jadwal di server GitHub (situs sumber
+tidak mengizinkan CORS), menyimpannya ke `data.json`, lalu men-deploy UI yang sama (`src/renderer.js`).
+
+Aktifkan dengan **Settings → Pages → Source: GitHub Actions**.
+
+Keterbatasan: player menolak iframe sandbox, jadi versi web tidak bisa memblokir iklan/pop-up
+sendiri. Gunakan ekstensi adblock (mis. uBlock Origin). Adblock penuh hanya di app desktop.
